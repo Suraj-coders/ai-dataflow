@@ -36,19 +36,20 @@ app.post("/api/ask-ai", async (req, res) => {
   }
 
   try {
-    const openRouterRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "http://localhost:3000",
-        "X-Title": "AI Flow App",
-      },
-      body: JSON.stringify({
-        model: "openrouter/free",
-        messages: [{ role: "user", content: prompt }],
-      }),
-    });
+   const openRouterRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+    "Content-Type": "application/json",
+    "HTTP-Referer": "http://localhost:3000",
+    "X-Title": "AI Flow App",
+  },
+  body: JSON.stringify({
+    model: "openrouter/free",
+    messages: [{ role: "user", content: prompt }],
+  }),
+  signal: AbortSignal.timeout(30000), // 30 second timeout
+});
 
     if (!openRouterRes.ok) {
       const errText = await openRouterRes.text();
